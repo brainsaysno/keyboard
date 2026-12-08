@@ -40,23 +40,24 @@ To flash a half, connect it by USB-C, double-tap its reset button, and copy its 
 
 Without the companion app, the right screen shows "NO DATA" and the keyboard works normally.
 
-## Mac setup
+## Companion macOS app
 
-1. Install the companion app, which draws the right screen and handles the headphone keys. It needs `gh` logged in:
+[corne-companion](docs/companion.md) draws the right screen and handles the headphone keys. Install it with `gh` logged in:
 
-   ```sh
-   macos/companion/install.sh
-   ```
+```sh
+macos/companion/install.sh
+```
 
-   Then set your GitHub repository in `~/.config/corne-companion/config.json` and run it again. See [docs/companion.md](docs/companion.md) for the details.
+Then set your GitHub repository in `~/.config/corne-companion/config.json` and run it again. [docs/companion.md](docs/companion.md) has the details.
 
-2. In Raycast Settings → Extensions → Clipboard History, record the hotkey by pressing Lower+C, which sends `F18`.
+Two more settings on the Mac:
 
-3. Turn off macOS mouse-wheel acceleration, which otherwise makes a held scroll key start slowly and then race. This applies to every mouse:
+- **Clipboard history:** in Raycast Settings → Extensions → Clipboard History, record the hotkey by pressing Lower+C, which sends `F18`.
+- **Scrolling:** turn off macOS mouse-wheel acceleration, which otherwise makes a held scroll key start slowly and then race. This applies to every mouse:
 
-   ```sh
-   defaults write -g com.apple.scrollwheel.scaling -float -1
-   ```
+  ```sh
+  defaults write -g com.apple.scrollwheel.scaling -float -1
+  ```
 
 ## Troubleshooting
 

@@ -13,7 +13,7 @@
 #include <dt-bindings/zmk/pointing.h>
 
 // The companion app (macos/companion) turns F19/F20 into headphone listening modes; a Raycast
-// hotkey turns F18 into Clipboard History (see README, Mac setup).
+// hotkey turns F18 into Clipboard History (see README, Companion macOS app).
 #define NOISE_CANCELLATION F19
 #define TRANSPARENCY F20
 #define CLIPBOARD_HISTORY F18

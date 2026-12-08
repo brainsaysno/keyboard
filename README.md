@@ -1,9 +1,6 @@
-<div align="center">
-  <img width="100%" alt="Both halves of my Corne on the desk with their screens on, and a mate between them" src="docs/images/keyboard.jpg"/>
-  <h1>keyboard</h1>
-</div>
+<img width="100%" alt="Both halves of my Corne on the desk with their screens on, and a mate between them" src="docs/images/keyboard.jpg"/>
 
-My [ZMK](https://zmk.dev/) config for a [Corne](https://github.com/foostan/crkbd) with nice!nano v2 controllers and nice!view screens. It's my first pocketable build, in a case I modeled and 3D printed, and it should be fairly straightforward to adapt to other setups.
+<p align="center">zmk config for my personal keyboard</p>
 
 ## Right screen
 

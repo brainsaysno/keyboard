@@ -6,4 +6,4 @@ url: https://nicekeyboards.com/nice-view
 requires: [nice_view_header]
 features:
   - display
-description: Shows the work dashboard the Mac app streams through the left half, or a "no data" screen while the Mac is silent
+description: On the right half, the work dashboard the Mac app streams through the left half, or a "no data" screen while the Mac is silent. On the left half, batteries, Bluetooth profile and layer

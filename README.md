@@ -17,6 +17,10 @@ A small Mac app, [corne-companion](docs/companion.md), draws the right half's sc
 
 It updates at most once a minute, so it never gets in the way of typing, and changing what it shows needs no firmware flash.
 
+## Left screen
+
+The left half draws its own screen: both batteries, the Bluetooth profile and whether it's connected, searching or pairing, and the current layer. It needs nothing on the Mac.
+
 ## Keys
 
 - **Ctrl/Esc:** tap for Esc, hold for Ctrl. It lives in the firmware, so it works on an iPad too.
@@ -30,11 +34,11 @@ The full layout and every key are in [docs/layout.md](docs/layout.md).
 
 ## Build and flash
 
-GitHub Actions builds three files on every push: `corne_left`, `corne_right` (with the dashboard display), and `settings_reset`. Download them from the run's artifacts. Pushes to `main` also publish them as a release.
+GitHub Actions builds three files on every push: `corne_left` (with the status screen), `corne_right` (with the dashboard display), and `settings_reset`. Download them from the run's artifacts. Pushes to `main` also publish them as a release.
 
 To flash a half, connect it by USB-C, double-tap its reset button, and copy its `.uf2` onto the `NICENANO` drive that appears. The drive disappears when it's done.
 
-- **Keymap changes:** flash only the left half; ZMK runs the keymap there.
+- **Keymap or left-screen changes:** flash only the left half; ZMK runs the keymap there.
 - **Right-screen firmware changes:** flash the right half.
 - **First install, or changes to how the halves talk:** flash both.
 

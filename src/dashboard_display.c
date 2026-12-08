@@ -17,12 +17,9 @@
 
 #include "dashboard_protocol.h"
 #include "dashboard_stale.h"
+#include "frame_canvas.h"
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
-
-// The panel's own orientation; the frame is portrait, rotated 90 degrees clockwise onto it.
-#define PANEL_WIDTH DASHBOARD_HEIGHT
-#define PANEL_HEIGHT DASHBOARD_WIDTH
 
 // Only the GATT write callback touches the back buffer, and ATT writes are handled one at a time.
 static uint8_t back[DASHBOARD_FRAME_SIZE];
@@ -33,38 +30,13 @@ static uint8_t front[DASHBOARD_FRAME_SIZE];
 static bool presented;       // a frame was presented since boot
 static int64_t presented_at; // k_uptime_get() of the last matching PRESENT
 
-// Display thread only.
-static lv_color_t panel_buf[PANEL_WIDTH * PANEL_HEIGHT];
-static lv_obj_t *canvas;
-
 static void refresh(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(refresh_work, refresh);
-
-static void show(const uint8_t *frame) {
-    static uint8_t shown[DASHBOARD_FRAME_SIZE];
-    static bool drawn;
-
-    if (drawn && memcmp(shown, frame, sizeof(shown)) == 0) {
-        return;
-    }
-    memcpy(shown, frame, sizeof(shown));
-    drawn = true;
-
-    for (int y = 0; y < DASHBOARD_HEIGHT; y++) {
-        const uint8_t *row = frame + y * DASHBOARD_STRIDE;
-        for (int x = 0; x < DASHBOARD_WIDTH; x++) {
-            bool black = row[x >> 3] & (0x80 >> (x & 7));
-            panel_buf[x * PANEL_WIDTH + (PANEL_WIDTH - 1 - y)] =
-                black ? lv_color_black() : lv_color_white();
-        }
-    }
-    lv_obj_invalidate(canvas);
-}
 
 static void refresh(struct k_work *work) {
     static uint8_t frame[DASHBOARD_FRAME_SIZE];
 
-    if (canvas == NULL) {
+    if (!frame_canvas_ready()) {
         return;
     }
 
@@ -89,7 +61,7 @@ static void refresh(struct k_work *work) {
         k_work_schedule_for_queue(zmk_display_work_q(), &refresh_work,
                                   K_MSEC((mins + 1) * DASHBOARD_STALE_STEP_MS - silence));
     }
-    show(frame);
+    frame_canvas_show(frame);
 }
 
 static void present(uint16_t crc) {
@@ -148,9 +120,7 @@ BT_GATT_SERVICE_DEFINE(dashboard_split_svc, BT_GATT_PRIMARY_SERVICE(&service_uui
 lv_obj_t *zmk_display_status_screen(void) {
     lv_obj_t *screen = lv_obj_create(NULL);
 
-    canvas = lv_canvas_create(screen);
-    lv_canvas_set_buffer(canvas, panel_buf, PANEL_WIDTH, PANEL_HEIGHT, LV_IMG_CF_TRUE_COLOR);
-    lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 0, 0);
+    frame_canvas_create(screen);
 
     refresh(NULL);
     return screen;

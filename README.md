@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="30%" alt="My Corne keyboard" src="https://github.com/user-attachments/assets/021763f0-819f-497b-8a1f-c22a8b14172a"/>
+  <img width="100%" alt="Both halves of my Corne on the desk with their screens on, and a mate between them" src="docs/images/keyboard.jpg"/>
   <h1>keyboard</h1>
 </div>
 

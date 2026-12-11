@@ -6,25 +6,17 @@ A [Corne](https://github.com/foostan/crkbd) is a minimalist split keyboard with 
 
 This repo has the keymap, a ZMK module with the firmware for both screens, and the Mac app that draws the dashboard.
 
-## Right screen
-
-A small Mac app, [corne-companion](docs/companion.md), draws the right half's screen and sends it to the keyboard over Bluetooth. It shows the coding agents waiting on me, my next meeting, and the pull requests I need to review or merge.
+## Screens
 
 <p align="center">
-  <img src="docs/images/dashboard.gif" width="290" alt="The right screen through a workday: an agent asking a question, a meeting countdown, ON AIR during a call, and pull request counts"/>
+  <img src="docs/images/left-screen.gif" width="420" alt="Left screen animation with labels for both batteries, the active connection, five Bluetooth profiles and current layer"/>
   &nbsp;&nbsp;
-  <img src="docs/images/dashboard-anatomy.png" width="520" alt="The right screen's four zones: agents waiting, next meeting, pull requests to review, and my pull requests"/>
+  <img src="docs/images/dashboard.gif" width="420" alt="Right screen animation with labels for agents waiting, the next meeting, pull requests to review and my pull requests"/>
 </p>
 
-It updates at most once a minute, so it never gets in the way of typing, and changing what it shows needs no firmware flash.
+The left screen runs on the keyboard. The right screen is drawn by [corne-companion](docs/companion.md) and sent over Bluetooth.
 
-## Left screen
-
-The left half draws its own screen: both batteries, the Bluetooth profile and whether it's connected, searching or pairing, and the current layer. It needs nothing on the Mac.
-
-<p align="center">
-  <img src="docs/images/left-screen.gif" width="820" alt="Animated left screen with annotations for both batteries, the active connection, five Bluetooth profiles and current layer, showing connected, searching, pairing, low-battery and USB states"/>
-</p>
+The right screen updates at most once a minute, so it never gets in the way of typing. Changing its layout needs no firmware flash.
 
 ## Keys
 

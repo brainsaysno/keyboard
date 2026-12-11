@@ -22,7 +22,7 @@ This is my daily-driver [Corne](https://github.com/foostan/crkbd), a minimalist 
   <img src="docs/images/case.gif" width="880" alt="Animation: both halves flip face down into their trays, then the trays fold up on the hinge and close"/>
 </p>
 
-I modeled the case in Fusion. Each half goes face down into its own tray, and the trays fold shut on a hinge. [`case/corne-case.stl`](case/corne-case.stl) is ready to slice, and GitHub shows it in 3D.
+I modeled the [case](case/corne-case.stl) in Fusion. Each half goes face down into its own tray, and the trays fold shut on a print-in-place hinge.
 
 ## Companion macOS app
 

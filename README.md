@@ -2,7 +2,7 @@
 
 <p align="center">zmk config for my personal keyboard</p>
 
-A [Corne](https://github.com/foostan/crkbd) is a minimalist split keyboard with just 21 keys per half. Mine runs [ZMK](https://zmk.dev/) on nice!nano v2 controllers. It's a pocketable build, in a custom case I modeled and 3D printed. Each half has a nice!view screen, with a work dashboard for meetings and PRs on the right and battery and connection status on the left.
+This is my daily-driver [Corne](https://github.com/foostan/crkbd), a minimalist split keyboard with just 21 keys per half. It runs custom [ZMK](https://zmk.dev/) firmware on nice!nano v2 controllers, with two nice!view status screens and a Mac companion app for the dashboard and automations. It fits in my pocket in a custom case I modeled and 3D printed.
 
 This repo has the keymap, a ZMK module with the firmware for both screens, and the Mac app that draws the dashboard.
 

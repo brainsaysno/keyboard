@@ -16,3 +16,10 @@ config ZMK_DASHBOARD_DISPLAY
     depends on ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
     select LV_USE_CANVAS
     select CRC
+
+config ZMK_LEFT_SCREEN
+    bool "Show batteries, Bluetooth profile and layer on the split central's display"
+    depends on ZMK_SPLIT_BLE && ZMK_SPLIT_ROLE_CENTRAL
+    depends on ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    select LV_USE_CANVAS
+    select ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING

@@ -44,7 +44,8 @@ class DashboardFirmwareTests(unittest.TestCase):
         cls.harness = Path(directory.name) / "dashboard-test"
         subprocess.run([compiler, "-std=c11", "-Wall", "-Wextra", "-Werror",
                         "-fsanitize=address,undefined", "-I", str(ROOT / "src"),
-                        str(ROOT / "src/dashboard_stale.c"), str(ROOT / "tests/dashboard_test.c"),
+                        str(ROOT / "src/dashboard_stale.c"), str(ROOT / "src/pixel.c"),
+                        str(ROOT / "tests/dashboard_test.c"),
                         "-o", str(cls.harness)], check=True)
 
     def firmware_frame(self, case):

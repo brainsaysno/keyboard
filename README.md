@@ -8,7 +8,7 @@ This is my daily-driver [Corne](https://github.com/foostan/crkbd), a minimalist 
   <img src="docs/images/screens.gif" width="880" alt="Synchronized keyboard screen animations with centered Left screen and Right screen titles, annotated batteries, connection, profiles and layer on the left, and agents, meetings and pull requests on the right"/>
 </p>
 
-## Keys
+## Keymap
 
 - Ctrl/Esc: tap for Esc, hold for Ctrl.
 - Mouse keys to move, click and scroll in any direction.
@@ -24,7 +24,7 @@ This is my daily-driver [Corne](https://github.com/foostan/crkbd), a minimalist 
 
 I modeled the [case](case/corne-case.stl) in Fusion. Each half goes face down into its own tray, and the trays fold shut on a print-in-place hinge.
 
-## Companion macOS app
+## Companion app
 
 A small macOS app reads my calendar, GitHub and coding agents to draw the right screen. It also handles the headphone keys.
 

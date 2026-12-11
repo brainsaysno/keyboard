@@ -1,6 +1,6 @@
 # Layout
 
-Every layer of the 42-key Corne keymap in [`config/corne.keymap`](../config/corne.keymap). Back to the [README](../README.md).
+Every layer of the 42-key Corne keymap in [`config/corne.keymap`](../config/corne.keymap).
 
 ![Corne keymap with the Base, Lower, Raise and Adjust layers](images/keymap.svg)
 
@@ -51,5 +51,14 @@ All other Adjust keys are disabled, so media or typing actions can't fall throug
 | Lower+Shift+period | Scroll right |
 
 Hold Shift before pressing the mouse key. To switch between moving and scrolling, release the mouse key, change Shift, and press it again. Shift with the H/J/K/L arrow keys still selects text. The wheel directions are inverted on both axes, so with macOS natural scrolling on, the page moves the way the key points; with natural scrolling off, it moves the other way.
+
+Two Mac settings go with these keys:
+
+- In Raycast Settings → Extensions → Clipboard History, record the hotkey by pressing Lower+C.
+- Turn off mouse-wheel acceleration, which otherwise makes a held scroll key start slowly and then race. This applies to every mouse:
+
+  ```sh
+  defaults write -g com.apple.scrollwheel.scaling -float -1
+  ```
 
 The scrolling keys use the local `zmk,behavior-shift-scroll` behavior, which sends a keyboard modifier report before scrolling. Stock ZMK v0.3 mod-morph masks modifiers internally but does not send that report, and a mouse behavior does not send one either. The helper suppresses Shift while scrolling and restores it when the last scrolling key is released, so the host does not treat the wheel events, vertical or horizontal, as Shift-scroll.

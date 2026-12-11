@@ -1,6 +1,6 @@
 # corne-companion
 
-A background Mac app (a LaunchAgent) that draws the keyboard's right screen and handles the headphone keys. The code is in [`macos/companion/`](../macos/companion). Back to the [README](../README.md).
+A background Mac app (a LaunchAgent) that draws the keyboard's right screen and handles the headphone keys. The code is in [`macos/companion/`](../macos/companion).
 
 ## How it works
 

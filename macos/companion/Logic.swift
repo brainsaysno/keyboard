@@ -20,8 +20,8 @@ enum MessageType: UInt8 {
     case present = 0x02
 }
 
-/// Bit 1 = black panel pixel; MSB is the leftmost pixel of each byte.
-func isBlack(_ frame: [UInt8], x: Int, y: Int) -> Bool {
+/// Bit 1 = lit (light) panel pixel; MSB is the leftmost pixel of each byte.
+func isLit(_ frame: [UInt8], x: Int, y: Int) -> Bool {
     frame[y * frameStride + (x >> 3)] & (0x80 >> UInt8(x & 7)) != 0
 }
 

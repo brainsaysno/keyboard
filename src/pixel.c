@@ -83,17 +83,6 @@ static void put(uint8_t *frame, int x, int y, enum pixel_mode mode) {
 
 void pixel_clear(uint8_t *frame) { memset(frame, 0, DASHBOARD_FRAME_SIZE); }
 
-void pixel_invert(uint8_t *frame) {
-    const uint8_t pad = (uint8_t)(0xFF >> (DASHBOARD_WIDTH - (DASHBOARD_STRIDE - 1) * 8));
-    for (int y = 0; y < DASHBOARD_HEIGHT; y++) {
-        uint8_t *row = frame + y * DASHBOARD_STRIDE;
-        for (int i = 0; i < DASHBOARD_STRIDE; i++) {
-            row[i] = (uint8_t)~row[i];
-        }
-        row[DASHBOARD_STRIDE - 1] &= (uint8_t)~pad;
-    }
-}
-
 void pixel_fill(uint8_t *frame, int x, int y, int width, int height, enum pixel_mode mode) {
     for (int j = 0; j < height; j++) {
         for (int i = 0; i < width; i++) {

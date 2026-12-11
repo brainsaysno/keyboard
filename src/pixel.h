@@ -27,8 +27,6 @@ struct pixel_font {
 
 // Clears every pixel, padding bits included.
 void pixel_clear(uint8_t *frame);
-// Flips every pixel, leaving the padding bits clear.
-void pixel_invert(uint8_t *frame);
 void pixel_fill(uint8_t *frame, int x, int y, int width, int height, enum pixel_mode mode);
 void pixel_hline(uint8_t *frame, int x0, int x1, int y, int step);
 void pixel_vline(uint8_t *frame, int x, int y0, int y1, int step);

@@ -87,6 +87,4 @@ void dashboard_stale_render(uint8_t *frame, bool never, uint32_t mins) {
         text(frame, 0, my_prs[i].y, my_prs[i].label, 1);
         rtext(frame, right, my_prs[i].y, "-");
     }
-    // render.js packs ink as a 0 bit.
-    pixel_invert(frame);
 }

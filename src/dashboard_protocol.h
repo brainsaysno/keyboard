@@ -9,7 +9,7 @@
 //   PRESENT [0x02][crc lo][crc hi]                  show the back buffer if its CRC-16/CCITT-FALSE
 //                                                  (crc16_itu_t(0xFFFF, ...)) equals crc
 // Frame: 68 x 160 portrait, row-major, DASHBOARD_STRIDE bytes per row, most significant bit =
-// leftmost pixel, 1 = black panel pixel, pad bits 0.
+// leftmost pixel, 1 = lit (light) panel pixel, pad bits 0.
 //
 // No Zephyr includes: dashboard_stale.c and the host tests use this header too.
 

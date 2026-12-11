@@ -261,12 +261,12 @@
   }
 
   // Panel bytes: row-major, STRIDE bytes per row, most significant bit = leftmost pixel,
-  // 1 = black. White on black, so ink is the clear (0) pixel.
+  // 1 = lit. Ink is a set bit, so the panel shows light text on black, like the left screen.
   function pack(fb) {
     const out = new Uint8Array(STRIDE * H);
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
-        if (!fb.p[y * W + x]) out[y * STRIDE + (x >> 3)] |= 0x80 >> (x & 7);
+        if (fb.p[y * W + x]) out[y * STRIDE + (x >> 3)] |= 0x80 >> (x & 7);
       }
     }
     return out;

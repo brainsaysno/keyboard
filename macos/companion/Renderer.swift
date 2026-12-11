@@ -51,7 +51,7 @@ func writeSnapshot(_ frame: [UInt8], to url: URL, scale: Int = 4) throws {
     pixels.reserveCapacity(width * height * 3)
     for y in 0..<height {
         for x in 0..<width {
-            pixels += isBlack(frame, x: x / scale, y: y / scale) ? black : white
+            pixels += isLit(frame, x: x / scale, y: y / scale) ? white : black
         }
     }
     guard let provider = CGDataProvider(data: Data(pixels) as CFData),

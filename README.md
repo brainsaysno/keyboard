@@ -9,9 +9,7 @@ This repo has the keymap, a ZMK module with the firmware for both screens, and t
 ## Screens
 
 <p align="center">
-  <img src="docs/images/left-screen.gif" width="420" alt="Left screen animation with labels for both batteries, the active connection, five Bluetooth profiles and current layer"/>
-  &nbsp;&nbsp;
-  <img src="docs/images/dashboard.gif" width="420" alt="Right screen animation with labels for agents waiting, the next meeting, pull requests to review and my pull requests"/>
+  <img src="docs/images/screens.gif" width="880" alt="Synchronized keyboard screen animations with centered Left screen and Right screen titles, annotated batteries, connection, profiles and layer on the left, and agents, meetings and pull requests on the right"/>
 </p>
 
 The left screen runs on the keyboard. The right screen is drawn by [corne-companion](docs/companion.md) and sent over Bluetooth.

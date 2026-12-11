@@ -1,0 +1,38 @@
+# nice!view drawn by this module: the work dashboard the Mac app streams on the right half (see
+# src/dashboard_display.c), the status screen on the left (see src/left_screen_display.c).
+# Display settings mirror ZMK's stock nice_view shield.
+
+if SHIELD_NICE_VIEW_DASHBOARD
+
+# A defconfig entry adds its own dependencies to the symbol's, so the role check has to be here.
+config ZMK_DASHBOARD_DISPLAY
+    default y if !ZMK_SPLIT_ROLE_CENTRAL
+
+config ZMK_LEFT_SCREEN
+    default y if ZMK_SPLIT_ROLE_CENTRAL
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 161
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config LV_Z_MEM_POOL_SIZE
+    default 4096
+
+endif # SHIELD_NICE_VIEW_DASHBOARD

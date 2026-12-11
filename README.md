@@ -22,6 +22,12 @@ It updates at most once a minute, so it never gets in the way of typing, and cha
 
 The left half draws its own screen: both batteries, the Bluetooth profile and whether it's connected, searching or pairing, and the current layer. It needs nothing on the Mac.
 
+<p align="center">
+  <img src="docs/images/left-screen.gif" width="290" alt="The left screen showing a connected Bluetooth profile, layer changes, searching, pairing, low battery and USB"/>
+  &nbsp;&nbsp;
+  <img src="docs/images/left-screen-anatomy.png" width="520" alt="The left screen's four zones: both batteries, active connection, five Bluetooth profiles and current layer"/>
+</p>
+
 ## Keys
 
 - **Ctrl/Esc:** tap for Esc, hold for Ctrl. It lives in the firmware, so it works on an iPad too.
